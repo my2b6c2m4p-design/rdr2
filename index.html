@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDR2 Command Center</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: #0f1115;
+      color: #f3f4f6;
+      padding: 24px;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 12px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+    }
+
+    .sidebar {
+      background: #171a21;
+      border-radius: 16px;
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      border: 1px solid #2a2f3a;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .nav-item {
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #1f2430;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover {
+      background: #2b3240;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: #171a21;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #2a2f3a;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: #1f2430;
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .stat-box h3 {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .stat-box p {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .check-group {
+      background: #1f2430;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .check-group h3 {
+      margin-bottom: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+      accent-color: #16a34a;
+    }
+
+    .map-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .map-card {
+      background: #1f2430;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .map-card a {
+      color: #60a5fa;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #2a2f3a;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .mission {
+      background: linear-gradient(135deg, #7c2d12, #1f2430);
+    }
+
+    .footer {
+      text-align: center;
+      color: #6b7280;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        top: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <aside class="sidebar">
+      <h2>🎮 RDR2 Command Center</h2>
+
+      <div class="nav-item">📊 Dashboard</div>
+      <div class="nav-item">🎯 Missão Ativa</div>
+      <div class="nav-item">🐾 Hunting Database</div>
+      <div class="nav-item">🌿 Plant Database</div>
+      <div class="nav-item">💰 Economy Tracker</div>
+      <div class="nav-item">🏆 Legendary Tracker</div>
+      <div class="nav-item">🗺️ Interactive Maps</div>
+    </aside>
+
+    <main class="content">
+
+      <section class="card">
+        <h1>📊 Dashboard</h1>
+
+        <div class="stats">
+          <div class="stat-box">
+            <h3>💰 Dinheiro</h3>
+            <p>$1000+</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>🎒 Satchel</h3>
+            <p>0 / 11</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>🏆 Lendários</h3>
+            <p>0 / 16</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>📈 Early Game</h3>
+            <p>0%</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mission">
+        <h2>🎯 Missão Ativa</h2>
+
+        <div class="check-item">
+          <input type="checkbox">
+          <label>Legendary Buck</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox">
+          <label>Encontrar pista 1</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox">
+          <label>Encontrar pista 2</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox">
+          <label>Encontrar pista 3</label>
+        </div>
+
+        <div class="check-item">
+          <input type="checkbox">
+          <label>Criar Buck Trinket</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🗺️ Mapas Interativos</h2>
+
+        <div class="map-links">
+          <div class="map-card">
+            <h3>🌎 Geral</h3>
+            <a href="https://rdr2map.com" target="_blank">rdr2map.com</a>
+          </div>
+
+          <div class="map-card">
+            <h3>🐾 Animais</h3>
+            <a href="https://rdr2map.com/?filters=animals" target="_blank">Mapa de Animais</a>
+          </div>
+
+          <div class="map-card">
+            <h3>🌿 Plantas</h3>
+            <a href="https://rdr2map.com/?filters=plants" target="_blank">Mapa de Plantas</a>
+          </div>
+
+          <div class="map-card">
+            <h3>💰 Tesouros</h3>
+            <a href="https://rdr2map.com/?filters=treasures" target="_blank">Mapa de Tesouros</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🐾 Hunting Database</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Animal</th>
+              <th>Região</th>
+              <th>Uso</th>
+              <th>Quantidade</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Cervo</td>
+              <td>Big Valley</td>
+              <td>Satchel / Venda</td>
+              <td>0</td>
+              <td>❌</td>
+            </tr>
+
+            <tr>
+              <td>Castor</td>
+              <td>Rio</td>
+              <td>Satchel</td>
+              <td>0</td>
+              <td>❌</td>
+            </tr>
+
+            <tr>
+              <td>Puma</td>
+              <td>Big Valley</td>
+              <td>Satchel</td>
+              <td>0</td>
+              <td>❌</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>🎒 Satchel Progress</h2>
+
+        <div class="checklist">
+          <div class="check-group">
+            <h3>Necessários</h3>
+
+            <div class="check-item"><input type="checkbox"><label>7x Cervo</label></div>
+            <div class="check-item"><input type="checkbox"><label>2x Coelho</label></div>
+            <div class="check-item"><input type="checkbox"><label>2x Castor</label></div>
+            <div class="check-item"><input type="checkbox"><label>2x Javali</label></div>
+            <div class="check-item"><input type="checkbox"><label>1x Puma</label></div>
+            <div class="check-item"><input type="checkbox"><label>1x Texugo</label></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>💰 Economy Tracker</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Fonte</th>
+              <th>Valor</th>
+              <th>Tipo</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Jack Hall Treasure</td>
+              <td>$1000</td>
+              <td>Tesouro</td>
+            </tr>
+
+            <tr>
+              <td>Farm Big Valley</td>
+              <td>$250</td>
+              <td>Caça</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="footer">
+        🎮 RDR2 Command Center • Dashboard Profissional
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>
